@@ -483,7 +483,11 @@ jobs:
           fi
 
           # 判断运行模式
-          MODE="${{ github.event.inputs.mode || 'full' }}"
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            MODE="stocks-only"   # 定时触发仅个股分析（大盘复盘由本地脚本推送）
+          else
+            MODE="${{ github.event.inputs.mode || 'full' }}"
+          fi
           
           echo "=========================================="
           echo "🚀 A股自选股智能分析系统"
